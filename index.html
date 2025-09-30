@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一人運転請負業 売上0からの脱却ロードマップ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Growth -->
+    <!-- Application Structure Plan: A vertical-scrolling single-page application designed as an interactive roadmap. The structure mirrors the source document's phases (Intro, Phase 1, 2, 3, Conclusion) for clarity. Navigation is handled by a sticky header with smooth-scrolling links. Each phase presents key tasks as interactive, expandable cards. This design was chosen to break down the complex process of starting a business into manageable, sequential steps, making the information highly actionable and less intimidating for a novice user. The interactivity (expandable cards, checklist) encourages engagement and a sense of progress. -->
+    <!-- Visualization & Content Choices: Report Info: Phase-based business startup plan. -> Goal: Guide the user through a process. -> Viz/Presentation: Interactive vertical timeline/roadmap using styled HTML/CSS divs. -> Interaction: Scrolling, clicking to expand details. Justification: Clearly represents a step-by-step process without data charts. -> Library/Method: HTML/CSS with Tailwind. Report Info: Actionable tasks within each phase (e.g., "Visit 20 restaurants"). -> Goal: Inform and detail specific actions. -> Viz/Presentation: Interactive cards with icons. Interaction: Click to expand/collapse card to see details (like sales talk examples). JS toggle for visibility. Justification: Prevents information overload by hiding details until requested, making the main steps clear. -> Library/Method: HTML/CSS with Tailwind, Vanilla JS. Report Info: Overall progress. -> Goal: Engage user and provide a sense of accomplishment. -> Viz/Presentation: Interactive checklist next to each action card. Interaction: User can click to check/uncheck items. Justification: Simple gamification encourages user to complete steps. -> Library/Method: HTML inputs, Vanilla JS. CONFIRMED NO SVG/Mermaid. All visuals are created with HTML, CSS, and Unicode characters. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background-color: #FDFBF5;
+            color: #333;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 2.5rem;
+            bottom: -2.5rem;
+            width: 2px;
+            background-color: #D1D5DB;
+            transform: translateX(-50%);
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-marker {
+            z-index: 10;
+        }
+        .details-content {
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .details-content.open {
+            max-height: 1000px;
+            opacity: 1;
+        }
+        .arrow-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .arrow-icon.open {
+            transform: rotate(180deg);
+        }
+        .task-checkbox:checked + .task-label .task-text {
+            text-decoration: line-through;
+            color: #9CA3AF;
+        }
+        .task-checkbox:checked + .task-label .task-icon {
+            background-color: #22C55E;
+            color: white;
+        }
+        .toggle-container {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+        }
+        .toggle-container .arrow-icon {
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #F3F4F6;
+            border-radius: 9999px;
+            color: #9CA3AF;
+            transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+        }
+        .toggle-container:hover .arrow-icon {
+            background-color: #E5E7EB;
+        }
+        .toggle-container.open .arrow-icon {
+            transform: rotate(180deg);
+            background-color: #3B82F6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-lg font-bold text-gray-800">成功への道筋</h1>
+                </div>
+                <nav class="hidden md:flex md:space-x-8">
+                    <a href="#intro" class="nav-link text-gray-600 hover:text-blue-600 transition">はじめに</a>
+                    <a href="#phase1" class="nav-link text-gray-600 hover:text-blue-600 transition">フェーズ1</a>
+                    <a href="#phase2" class="nav-link text-gray-600 hover:text-blue-600 transition">フェーズ2</a>
+                    <a href="#phase3" class="nav-link text-gray-600 hover:text-blue-600 transition">フェーズ3</a>
+                    <a href="#summary" class="nav-link text-gray-600 hover:text-blue-600 transition">まとめ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        <section id="intro" class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">無経験から始める一人運転請負：最初の1件を生み出すバイブル</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">代行や営業経験がなくても、着実に売上を伸ばすための具体的な行動計画を共有します。<br>あなたの事業の成功への道筋を明確にし、最初の一歩を踏み出すための羅針盤となるでしょう。</p>
+        </section>
+
+        <div class="relative max-w-3xl mx-auto">
+            
+            <div id="phase1" class="timeline-item relative pb-10">
+                <div class="timeline-marker absolute left-5 top-10 h-5 w-5 rounded-full bg-blue-500 border-4 border-white"></div>
+                <div class="ml-12 pl-4">
+                    <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">最初の1ヶ月</span>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-2 mb-4">フェーズ1：認知度向上と初期顧客の獲得</h3>
+                    <p class="text-gray-600 mb-6">売上が上がらない最大の原因は「知られていないこと」。まず、あなたとあなたのサービスの存在を潜在顧客に知らせることから始めましょう。地域に根差した地道な活動が、最初の注文に繋がります。</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                            <input type="checkbox" id="task1" class="hidden task-checkbox">
+                            <div class="toggle-container">
+                                <label for="task1" class="task-label flex items-center flex-grow cursor-pointer">
+                                    <div class="task-icon flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-blue-600 mr-4 transition">🤝</div>
+                                    <span class="task-text flex-grow font-semibold text-gray-700">行動指標：飲食店50軒への営業</span>
+                                </label>
+                                <div class="arrow-icon ml-auto">▼</div>
+                            </div>
+                            <div class="details-content bg-gray-50 border-t border-gray-200">
+                                <div class="p-6 text-sm text-gray-600">
+                                    <p class="font-semibold mb-2">顧客はどこにいるのか？ 答えは、お酒を提供する飲食店です。</p>
+                                    <ol class="list-decimal list-inside space-y-2">
+                                        <li><strong class="font-semibold">ターゲットエリアの特定:</strong> 自宅から半径2km以内のスナック、居酒屋、バーなどをGoogleマップでリストアップします。</li>
+                                        <li><strong class="font-semibold">名刺・チラシの作成:</strong> あなたの連絡先、公式LINEのQRコード、そして「初回利用100円割引」などの特典を明記した販促物を用意します。</li>
+                                        <li><strong class="font-semibold">対面での営業:</strong> 営業時間外や開店直後を狙って訪問し、店主やママに直接サービスを説明します。</li>
+                                    </ol>
+                                    <div class="mt-4 p-3 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+                                        <p class="font-bold text-blue-800">営業トーク例:</p>
+                                        <p class="italic">「一人運転請負を始めました。スーツケース一つ分くらいのサイズの自転車でお客様のお迎えに上がり、綺麗な袋に入れた自転車をお車に積載して、お客様をご自宅まで送るサービスになります。初回100円割引のクーポン付き名刺を置かせていただきたいのですがよろしいでしょうか？お店から依頼をいただいた場合は100円お支払いいたします！」</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="phase2" class="timeline-item relative pb-10">
+                <div class="timeline-marker absolute left-5 top-10 h-5 w-5 rounded-full bg-green-500 border-4 border-white"></div>
+                <div class="ml-12 pl-4">
+                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">2〜3ヶ月目</span>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-2 mb-4">フェーズ2：集客の仕組み化とサービス品質の確立</h3>
+                    <p class="text-gray-600 mb-6">最初の顧客を獲得したら、次はその顧客にリピーターになってもらい、良い口コミを広げてもらうことが重要です。質の高いサービスと丁寧なコミュニケーションが信頼を築きます。</p>
+                    
+                    <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                        <input type="checkbox" id="task2" class="hidden task-checkbox">
+                        <div class="toggle-container">
+                            <label for="task2" class="task-label flex items-center flex-grow cursor-pointer">
+                                <span class="task-icon flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-green-600 mr-4 transition">🌐</span>
+                                <span class="task-text flex-grow font-semibold text-gray-700">行動指標：オンラインでの存在感を示す</span>
+                            </label>
+                            <div class="arrow-icon ml-auto">▼</div>
+                        </div>
+                        <div class="details-content bg-gray-50 border-t border-gray-200">
+                            <div class="p-6 text-sm text-gray-600 space-y-4">
+                                <p class="font-semibold mb-2">顧客は代行サービスを探す際、スマホで検索します。見つけてもらうための準備をしましょう。</p>
+                                <h4 class="font-bold text-gray-800">ステップ1：Googleマイビジネスの登録</h4>
+                                <p>Googleマイビジネスは、Google検索やGoogleマップにあなたのビジネス情報を無料で表示できるサービスです。まずはこちらに登録しましょう。</p>
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong class="font-semibold">アカウント作成:</strong> GoogleアカウントでGoogleマイビジネスにアクセスし、ビジネス名、住所、サービス提供エリア（例：〇〇市）を登録します。</li>
+                                    <li><strong class="font-semibold">業種選択:</strong> 「運転代行」や「運送サービス」など、最も近いカテゴリを選びます。</li>
+                                    <li><strong class="font-semibold">オーナー確認:</strong> 登録した住所にGoogleからハガキが送られてきます。そこに記載されたコードを入力して、ビジネスのオーナーであることを証明します。</li>
+                                </ul>
+                                <h4 class="font-bold text-gray-800 mt-4">ステップ2：情報の充実と最適化</h4>
+                                <p>ビジネスの信頼性を高め、顧客がサービスをイメージしやすくなるように、以下の情報を充実させましょう。</p>
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong class="font-semibold">基本情報:</strong> 電話番号、営業時間、ウェブサイト（もしあれば）を正確に入力します。</li>
+                                    <li><strong class="font-semibold">写真の追加:</strong>  お客様が安心できるような写真を複数枚アップロードします。例えば、あなたの顔写真、バイクの写真、バイクを車に積載している写真、清潔な身なりの写真などです。</li>
+                                    <li><strong class="font-semibold">自己紹介文:</strong> サービスの特徴（例：「スーツケース1つ分の電動バイクで向かいます」）や、顧客へのメッセージ（例：「安全運転を第一に、快適な移動をサポートします」）を記載します。</li>
+                                </ul>
+                                <h4 class="font-bold text-gray-800 mt-4">ステップ3：レビューの獲得と返信</h4>
+                                <p>レビューは新規顧客獲得に最も重要な要素です。積極的にレビューを促し、信頼を築きましょう。</p>
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong class="font-semibold">レビュー依頼:</strong> サービス終了後、お客様に「Googleにレビューをいただけると嬉しいです」と丁寧にお願いします。</li>
+                                    <li><strong class="font-semibold">返信:</strong> 良いレビューには感謝を、悪いレビューには真摯に対応することで、誠実さが伝わります。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="phase3" class="timeline-item relative pb-10">
+                <div class="timeline-marker absolute left-5 top-10 h-5 w-5 rounded-full bg-purple-500 border-4 border-white"></div>
+                <div class="ml-12 pl-4">
+                    <span class="bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-0.5 rounded-full">3ヶ月目以降</span>
+                    <h3 class="text-2xl font-bold text-gray-800 mt-2 mb-4">フェーズ3：収益性の改善と事業の安定化</h3>
+                    <p class="text-gray-600 mb-6">1日1件の注文が安定してきたら、事業を継続させるために収益性を高める段階に入ります。適切な価格設定は、サービスの価値を正しく顧客に伝えることにも繋がります。</p>
+
+                    <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                        <input type="checkbox" id="task3" class="hidden task-checkbox">
+                        <div class="toggle-container">
+                            <label for="task3" class="task-label flex items-center flex-grow cursor-pointer">
+                                <span class="task-icon flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-purple-600 mr-4 transition">📈</span>
+                                <span class="task-text flex-grow font-semibold text-gray-700">行動指標：料金設定の見直しと周知</span>
+                            </label>
+                            <div class="arrow-icon ml-auto">▼</div>
+                        </div>
+                        <div class="details-content bg-gray-50 border-t border-gray-200">
+                            <div class="p-6 text-sm text-gray-600">
+                                <p class="font-semibold mb-2">事業の成長と安定のために、適切な利益を確保しましょう。</p>
+                                <ol class="list-decimal list-inside space-y-2">
+                                    <li><strong class="font-semibold">料金改定の検討:</strong> 1日1件の注文が安定し、月5万円の売上が見えてきたら、12月の繁忙期などに合わせて段階的な値上げを計画します。</li>
+                                    <li><strong class="font-semibold">事前の告知:</strong> 値上げの1ヶ月前から、公式LINEやGoogleマイビジネスで「料金改定のお知らせ」を丁寧に告知し、顧客の理解を求めます。</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="summary" class="relative">
+                <div class="timeline-marker absolute left-5 top-10 h-5 w-5 rounded-full bg-red-500 border-4 border-white"></div>
+                <div class="ml-12 pl-4">
+                     <h3 class="text-2xl font-bold text-gray-800 mt-2 mb-4">まとめ：まずは最初の一歩を踏み出そう</h3>
+                     <p class="text-gray-600">売上0の原因は「存在を知られていないこと」です。まずは**「50軒の飲食店への営業」**と**「Googleマイビジネスへの登録」**から始めましょう。これらの行動を積み重ねることで、必ず**「1日1件の注文」**という目標は達成できます。小さな成功体験を積み重ね、自信を持って事業を成長させていきましょう。</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-500">
+            <p>&copy; 2025 一人運転請負業 成長支援</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const header = document.getElementById('header');
+            const headerHeight = header.offsetHeight;
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            const toggleContainers = document.querySelectorAll('.toggle-container');
+            toggleContainers.forEach(container => {
+                container.addEventListener('click', function (e) {
+                    const parentSpaceY4 = this.closest('.space-y-4');
+                    const content = this.nextElementSibling;
+                    if (parentSpaceY4) {
+                        const task2Container = parentSpaceY4.querySelector('#task2');
+                        if (task2Container) {
+                            if (e.target.tagName === 'A' || e.target.closest('A')) {
+                                return;
+                            }
+                        }
+                    }
+                    if (e.target.tagName === 'INPUT' || e.target.closest('LABEL')) {
+                        return;
+                    }
+                    content.classList.toggle('open');
+                    this.classList.toggle('open');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
